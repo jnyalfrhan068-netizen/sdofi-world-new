@@ -7,6 +7,16 @@
   <link rel="manifest" href="/manifest.json">
 <title>نبض سدفي 🧡</title>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "b983c752-5ec1-454d-9715-03a16e4d0bcc",
+    safari_web_id: "web.onesignal.auto.3fd215f3-eebf-45ec-a840-b342bc8d8df9"
+  });
+});
+</script>
 <style>
 *{box-sizing:border-box}
 body{

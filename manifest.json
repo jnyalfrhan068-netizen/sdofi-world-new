@@ -1,0 +1,10 @@
+{
+  "name": "نبض سدفي",
+  "short_name": "سدفي",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff0f6",
+  "theme_color": "#f49abf"
+}

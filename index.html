@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض سدفي 🧡</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(145deg,#fff0f6,#f5eaff,#fff8ed);
+  color:#59445d;
+  min-height:100vh;
+  padding:22px 15px 40px;
+}
+.container{max-width:520px;margin:auto}
+.header{text-align:center;padding:18px 10px}
+.kitty{font-size:55px}
+h1{font-size:30px;color:#d76c9e;margin:10px 0}
+.subtitle{font-size:15px;color:#947b98}
+.heart{color:#f28a43}
+.card{
+  background:#ffffffd9;
+  border:1px solid #f5dce9;
+  border-radius:25px;
+  padding:22px 17px;
+  margin:17px 0;
+  box-shadow:0 8px 25px #d9b8d333;
+}
+h2{font-size:19px;text-align:center;margin:4px 0 17px}
+.feelings{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+.feeling{
+  border:1px solid #f1d6e5;
+  background:#fff8fc;
+  border-radius:17px;
+  padding:15px 7px;
+  color:#74556f;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  min-height:65px;
+  transition:.15s;
+}
+.feeling:active{transform:scale(.96)}
+.feeling.selected{
+  background:#ffe0ee;
+  border:2px solid #e88bb5;
+  color:#b84e82;
+}
+.status{
+  text-align:center;
+  background:#fff4f8;
+  border-radius:17px;
+  padding:17px 10px;
+  margin-top:17px;
+  line-height:1.8;
+  display:none;
+}
+.status.show{display:block}
+.send{
+  width:100%;
+  border:0;
+  border-radius:18px;
+  padding:16px;
+  margin-top:15px;
+  background:linear-gradient(100deg,#f49abf,#d9a9ee);
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.note{
+  text-align:center;
+  line-height:2;
+  font-size:16px;
+  color:#866a85;
+}
+.footer{text-align:center;font-size:13px;color:#b18da9;margin-top:25px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="kitty">🐱🎀</div>
+    <h1>نبض سدفي <span class="heart">🧡</span></h1>
+    <div class="subtitle">كل شعور منك يوصل للقلب</div>
+  </header>
+
+  <section class="card">
+    <h2>وش شعورك اليوم يا سدفي؟ 💗</h2>
+
+    <div class="feelings">
+      <button class="feeling" data-feeling="زعلانة 👐🏽">👐🏽 زعلانة</button>
+      <button class="feeling" data-feeling="معصبة منك 😠">😠 معصبة منك</button>
+      <button class="feeling" data-feeling="سعيدة 🙂‍↕️">🙂‍↕️ سعيدة</button>
+      <button class="feeling" data-feeling="وحشتيني 💕">💕 وحشتيني</button>
+      <button class="feeling" data-feeling="أبي أكلمك 🫸🏻">🫸🏻 أبي أكلمك</button>
+      <button class="feeling" data-feeling="أبي حنانك 🙁">🙁 أبي حنانك</button>
+      <button class="feeling" data-feeling="أحبك 🧡">🧡 أحبك</button>
+      <button class="feeling" data-feeling="محتاجتك 🥺">🥺 محتاجتك</button>
+      <button class="feeling" data-feeling="أبي حضنك 🧸">🧸 أبي حضنك</button>
+      <button class="feeling" data-feeling="فيني كلام 💌">💌 فيني كلام</button>
+      <button class="feeling" data-feeling="نعسانة 💤">💤 نعسانة</button>
+      <button class="feeling" data-feeling="أبي اهتمام 🎀">🎀 أبي اهتمام</button>
+    </div>
+
+    <div class="status" id="status"></div>
+    <button class="send" id="send">🧡 اختاري شعورك</button>
+  </section>
+
+  <section class="card">
+    <h2>من نونو <span class="heart">🧡</span></h2>
+    <p class="note">
+      مهما كان شعورك ومهما كان يومك<br>
+      لك مكانك الحلو بقلبي<br>
+      وأنا هنا أسمعك وأهتم فيك 🎀
+    </p>
+  </section>
+
+  <div class="footer">صُنع بكل الحب لسدفي 🧡</div>
+</div>
+
+<script>
+let selected = "";
+const buttons = document.querySelectorAll(".feeling");
+const statusBox = document.getElementById("status");
+const sendButton = document.getElementById("send");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("selected"));
+    button.classList.add("selected");
+    selected = button.dataset.feeling;
+    statusBox.textContent = "اخترتي: " + selected + " 🧡";
+    statusBox.classList.add("show");
+    sendButton.textContent = "🧡 تم اختيار الشعور";
+  });
+});
+
+sendButton.addEventListener("click", () => {
+  if (!selected) {
+    statusBox.textContent = "اختاري شعورك أول يا سدفي 💗";
+    statusBox.classList.add("show");
+    return;
+  }
+  statusBox.textContent =
+    "شعورك المختار: " + selected +
+    "\nهذي نسخة الواجهة التجريبية 🧡";
+  statusBox.classList.add("show");
+});
+</script>
+
+</body>
+</html>
